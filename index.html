@@ -7,27 +7,211 @@
     <title>Itinerários Magalu CD300</title>
     <link rel="icon" href="images/busicon.png">
     <link rel="stylesheet" href="style.css">
-    <style></style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
 </head>
 <body>
 
-    <header class="headerindex">
+    <!-- Cabeçalho da página inicial -->
+    <header class="headerindex" id="header-home">
         <p class="developer-text">"Faça aos outros o que gostaria que fizessem a você"</p>
         <h1>Itinerários Magalu CD300</h1>
     </header>
-    
+
+    <!-- Cabeçalho da página de um turno -->
+    <header id="header-turno" hidden>
+        <a href="#/" class="back-arrow" aria-label="Voltar para a página inicial">
+            <img src="images/back-button.png" alt="Voltar" class="back-arrow-img">
+        </a>
+        <a href="#/"><h1 id="turno-title">Itinerários Magalu CD300</h1></a>
+    </header>
+
     <div class="gradiente"></div>
 
-    <p>Escolha um turno abaixo para visualizar os itinerários</p>
+    <p id="instrucao">Carregando itinerários...</p>
 
-    <div class="containerturnos">
-        <a href="index-itinerarios-adm.html" class="containerturnos-item">ADM</a>
-        <a href="index-itinerarios-admsexta.html" class="containerturnos-item">ADM Sexta-Feira</a>
-        <a href="index-itinerarios-t1.html" class="containerturnos-item">1º Turno</a>
-        <a href="index-itinerarios-t2.html" class="containerturnos-item">2º Turno</a>
-        <a href="index-itinerarios-t3.html" class="containerturnos-item">3º Turno</a>
-        <a href="index-itinerarios-t4.html" class="containerturnos-item">4º Turno</a>     
+    <!-- Botões gerados a partir da planilha -->
+    <div class="containerturnos" id="lista-turnos"></div>
+    <div class="containeritinerarios" id="lista-itinerarios" hidden></div>
+
+    <div id="overlay" class="overlay">
+        <header class="overlay-header">
+            <a href="#" class="close-overlay" id="close-overlay" aria-label="Fechar">
+                <img src="images/back-button.png" alt="Voltar" class="back-arrow-img">
+            </a>
+            <h1 id="overlay-title">Detalhes do Itinerário</h1>
+        </header>
+        <div class="overlay-content">
+            <table class="itinerary-table">
+                <thead>
+                    <tr>
+                        <th>Endereço</th>
+                        <th>Ponto de Referência</th>
+                        <th>Horário</th>
+                    </tr>
+                </thead>
+                <tbody id="itinerary-data"></tbody>
+            </table>
+        </div>
     </div>
-        
+
+    <script>
+        // ==========================================================
+        // Fonte dos dados: planilha do Google Sheets
+        // A planilha precisa estar compartilhada como
+        // "Qualquer pessoa com o link: Leitor".
+        // Colunas esperadas (a ordem não importa):
+        //   Turno | Itinerário | Endereço | Ponto de Referência | Horário
+        // ==========================================================
+        const SHEET_ID = '1tNoFnWpWazMmJqJd-SJRVpTTQVKZYEcAc-4v3zGK79o';
+        const SHEET_TAB = 'Itinerarios';
+        const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_TAB)}`;
+
+        // turnos: Map<nomeDoTurno, Map<nomeDoItinerario, [{endereco, referencia, horario}]>>
+        // A ordem dos turnos segue a ordem em que aparecem na planilha.
+        let turnos = new Map();
+
+        const $ = id => document.getElementById(id);
+
+        // Normaliza um cabeçalho: minúsculas, sem acentos e sem espaços extras
+        function normalizar(texto) {
+            return (texto || '').toString().normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
+        }
+
+        // Descobre o índice de cada coluna pelo nome do cabeçalho
+        function mapearColunas(cabecalho) {
+            const h = cabecalho.map(normalizar);
+            const achar = (...nomes) => h.findIndex(c => nomes.some(n => c.includes(n)));
+            return {
+                turno: achar('turno'),
+                itinerario: achar('itinerario', 'rota', 'linha'),
+                endereco: achar('endereco'),
+                referencia: achar('referencia'),
+                horario: achar('horario', 'hora')
+            };
+        }
+
+        function escapeHtml(texto) {
+            return (texto || '').toString()
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function linkPara(...partes) {
+            return '#/' + partes.map(encodeURIComponent).join('/');
+        }
+
+        async function carregarPlanilha() {
+            const resposta = await fetch(SHEET_URL + '&_=' + Date.now());
+            if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
+            const csv = await resposta.text();
+            const linhas = Papa.parse(csv, { skipEmptyLines: true }).data;
+            if (linhas.length === 0) return;
+
+            const col = mapearColunas(linhas[0]);
+            if (col.turno < 0 || col.itinerario < 0) {
+                throw new Error('A planilha precisa ter as colunas "Turno" e "Itinerário".');
+            }
+            const celula = (linha, i) => (i >= 0 && linha[i] != null ? linha[i].toString().trim() : '');
+
+            turnos = new Map();
+            linhas.slice(1).forEach(linha => {
+                const turno = celula(linha, col.turno);
+                const itinerario = celula(linha, col.itinerario);
+                if (!turno || !itinerario) return;
+
+                if (!turnos.has(turno)) turnos.set(turno, new Map());
+                const itinerarios = turnos.get(turno);
+                if (!itinerarios.has(itinerario)) itinerarios.set(itinerario, []);
+                itinerarios.get(itinerario).push({
+                    endereco: celula(linha, col.endereco),
+                    referencia: celula(linha, col.referencia),
+                    horario: celula(linha, col.horario)
+                });
+            });
+        }
+
+        // Procura um turno/itinerário pelo nome, sem diferenciar maiúsculas e acentos
+        function acharChave(mapa, nome) {
+            if (mapa.has(nome)) return nome;
+            const alvo = normalizar(nome);
+            for (const chave of mapa.keys()) {
+                if (normalizar(chave) === alvo) return chave;
+            }
+            return null;
+        }
+
+        function mostrarInicio() {
+            document.title = 'Itinerários Magalu CD300';
+            $('header-home').hidden = false;
+            $('header-turno').hidden = true;
+            $('lista-itinerarios').hidden = true;
+            $('lista-turnos').hidden = false;
+
+            if (turnos.size === 0) {
+                $('instrucao').textContent = 'Nenhum turno disponível no momento.';
+                $('lista-turnos').innerHTML = '';
+                return;
+            }
+            $('instrucao').textContent = 'Escolha um turno abaixo para visualizar os itinerários';
+            $('lista-turnos').innerHTML = [...turnos.keys()]
+                .map(t => `<a href="${linkPara(t)}" class="containerturnos-item">${escapeHtml(t)}</a>`)
+                .join('');
+        }
+
+        function mostrarTurno(turno) {
+            document.title = `Itinerários Magalu CD300 - ${turno}`;
+            $('header-home').hidden = true;
+            $('header-turno').hidden = false;
+            $('turno-title').textContent = `Itinerários Magalu CD300 - ${turno}`;
+            $('lista-turnos').hidden = true;
+            $('lista-itinerarios').hidden = false;
+
+            const nomes = [...turnos.get(turno).keys()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+            $('instrucao').textContent = 'Escolha um itinerário abaixo para visualizar';
+            $('lista-itinerarios').innerHTML = nomes
+                .map(n => `<a href="${linkPara(turno, n)}" class="containerturnos-item">${escapeHtml(n)}</a>`)
+                .join('');
+        }
+
+        function mostrarItinerario(turno, itinerario) {
+            $('overlay-title').textContent = `Itinerário: ${itinerario}`;
+            $('close-overlay').href = linkPara(turno);
+            $('itinerary-data').innerHTML = turnos.get(turno).get(itinerario)
+                .map(p => `
+                    <tr>
+                        <td>${escapeHtml(p.endereco)}</td>
+                        <td>${escapeHtml(p.referencia)}</td>
+                        <td>${escapeHtml(p.horario)}</td>
+                    </tr>`)
+                .join('');
+            $('overlay').style.display = 'block';
+        }
+
+        // Rotas pela URL: #/  |  #/<turno>  |  #/<turno>/<itinerário>
+        function rotear() {
+            const partes = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+            $('overlay').style.display = 'none';
+
+            const turno = partes[0] ? acharChave(turnos, partes[0]) : null;
+            if (!turno) {
+                mostrarInicio();
+                return;
+            }
+            mostrarTurno(turno);
+
+            const itinerario = partes[1] ? acharChave(turnos.get(turno), partes[1]) : null;
+            if (itinerario) mostrarItinerario(turno, itinerario);
+        }
+
+        window.addEventListener('hashchange', rotear);
+
+        carregarPlanilha()
+            .then(rotear)
+            .catch(erro => {
+                console.error('Erro ao carregar a planilha:', erro);
+                $('instrucao').textContent = 'Não foi possível carregar os itinerários. Tente novamente em instantes.';
+            });
+    </script>
+
 </body>
 </html>
