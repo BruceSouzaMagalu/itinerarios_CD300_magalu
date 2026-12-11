@@ -4,6 +4,7 @@
     <meta name="google-site-verification" content="P2YVF1qwsel2zampLTas9ghtmZGZ7eYRVqHu-9-jr3A" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0086ff">
     <title>Itinerários Magalu CD300</title>
     <link rel="icon" href="images/busicon.png">
     <link rel="stylesheet" href="style.css">
@@ -11,48 +12,83 @@
 </head>
 <body>
 
-    <!-- Cabeçalho da página inicial -->
-    <header class="headerindex" id="header-home">
-        <p class="developer-text">"Faça aos outros o que gostaria que fizessem a você"</p>
-        <h1>Itinerários Magalu CD300</h1>
-    </header>
-
-    <!-- Cabeçalho da página de um turno -->
-    <header id="header-turno" hidden>
-        <a href="#/" class="back-arrow" aria-label="Voltar para a página inicial">
-            <img src="images/back-button.png" alt="Voltar" class="back-arrow-img">
-        </a>
-        <a href="#/"><h1 id="turno-title">Itinerários Magalu CD300</h1></a>
-    </header>
-
-    <div class="gradiente"></div>
-
-    <p id="instrucao">Carregando itinerários...</p>
-
-    <!-- Botões gerados a partir da planilha -->
-    <div class="containerturnos" id="lista-turnos"></div>
-    <div class="containeritinerarios" id="lista-itinerarios" hidden></div>
-
-    <div id="overlay" class="overlay">
-        <header class="overlay-header">
-            <a href="#" class="close-overlay" id="close-overlay" aria-label="Fechar">
-                <img src="images/back-button.png" alt="Voltar" class="back-arrow-img">
+    <header class="topo">
+        <div class="topo-linha">
+            <a id="voltar" class="voltar" href="#/" aria-label="Voltar" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
             </a>
-            <h1 id="overlay-title">Detalhes do Itinerário</h1>
-        </header>
-        <div class="overlay-content">
-            <table class="itinerary-table">
-                <thead>
-                    <tr>
-                        <th>Endereço</th>
-                        <th>Ponto de Referência</th>
-                        <th>Horário</th>
-                    </tr>
-                </thead>
-                <tbody id="itinerary-data"></tbody>
-            </table>
+            <div class="topo-textos">
+                <div class="topo-sup" id="topo-sup">Magalu CD300</div>
+                <h1 class="topo-titulo" id="topo-titulo">Itinerários dos fretados</h1>
+            </div>
+            <img class="logo" id="logo" src="images/magalu-logo-branco.png" alt="Magalu" width="294" height="67">
+            <button class="btn-orient" id="btn-orient" type="button" data-orientacoes hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
+                <span>Orientações</span>
+            </button>
         </div>
-    </div>
+        <p class="frase" id="frase">"Faça aos outros o que gostaria que fizessem a você"</p>
+        <div class="gradiente"></div>
+    </header>
+
+    <main>
+        <div class="busca" id="busca">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="campo-busca" type="search" placeholder="Buscar bairro, rua ou referência" autocomplete="off" aria-label="Buscar parada por bairro, rua ou referência">
+        </div>
+        <div id="conteudo"><p class="mensagem">Carregando itinerários...</p></div>
+    </main>
+
+    <!-- Janela para abrir um endereço em outro aplicativo -->
+    <dialog class="folha" id="folha">
+        <div class="folha-conteudo">
+            <div class="folha-titulo" id="folha-titulo"></div>
+            <div class="folha-end" id="folha-end"></div>
+            <div class="opcoes" id="opcoes"></div>
+            <button class="fechar" id="fechar-folha" type="button">Cancelar</button>
+        </div>
+    </dialog>
+
+    <!-- Orientações gerais para o embarque (fixas) -->
+    <dialog class="janela" id="orientacoes" aria-labelledby="orient-titulo">
+        <div class="janela-topo">
+            <h2 id="orient-titulo">Orientações para o embarque</h2>
+            <button class="janela-fechar" type="button" data-fechar aria-label="Fechar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+        <ul class="orient-lista">
+            <li>
+                <span class="orient-icone ilu-azul" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>
+                </span>
+                <div>
+                    <strong>Chegue 10 minutos antes</strong>
+                    <p>Esteja no ponto de embarque com 10 minutos de antecedência.</p>
+                </div>
+            </li>
+            <li>
+                <span class="orient-icone ilu-laranja" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+                </span>
+                <div>
+                    <strong>Dê sinal ao motorista</strong>
+                    <p>Assim que avistar o ônibus chegando no seu ponto.</p>
+                </div>
+            </li>
+            <li>
+                <span class="orient-icone ilu-verde" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <div>
+                    <strong>Ônibus atrasou?</strong>
+                    <p>Não saia do ponto. Permaneça no local e ligue para o Plantão 24h: <a href="tel:+5511996507141">(11)&nbsp;99650-7141</a></p>
+                </div>
+            </li>
+        </ul>
+    </dialog>
+
+    <div class="aviso" id="aviso" role="status" hidden></div>
 
     <script>
         // ==========================================================
@@ -61,23 +97,49 @@
         // "Qualquer pessoa com o link: Leitor".
         // Colunas esperadas (a ordem não importa):
         //   Turno | Itinerário | Endereço | Ponto de Referência | Horário
+        // Turnos, itinerários e paradas são montados a partir dela;
+        // nada é fixo no código.
         // ==========================================================
         const SHEET_ID = '1tNoFnWpWazMmJqJd-SJRVpTTQVKZYEcAc-4v3zGK79o';
         const SHEET_TAB = 'Itinerarios';
         const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_TAB)}`;
 
-        // turnos: Map<nomeDoTurno, Map<nomeDoItinerario, [{endereco, referencia, horario}]>>
-        // A ordem dos turnos segue a ordem em que aparecem na planilha.
+        // Acrescentado ao endereço ao abrir nos aplicativos de mapa,
+        // para não cair em uma rua de mesmo nome em outro estado.
+        const REGIAO = 'SP, Brasil';
+
+        const ICONES = {
+            seta: '<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+            pino: '<svg class="pino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+            mapa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+            rota: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>',
+            carro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/></svg>',
+            copiar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>'
+        };
+
+        // turnos: Map<turno, Map<itinerario, [{endereco, referencia, horario}]>>
+        // Os turnos ficam na ordem em que aparecem na planilha.
         let turnos = new Map();
+        let paradasAbertas = [];
 
         const $ = id => document.getElementById(id);
 
-        // Normaliza um cabeçalho: minúsculas, sem acentos e sem espaços extras
+        // Minúsculas e sem acentos, para comparar textos
         function normalizar(texto) {
             return (texto || '').toString().normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
         }
 
-        // Descobre o índice de cada coluna pelo nome do cabeçalho
+        function esc(texto) {
+            return (texto || '').toString()
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        const link = (...partes) => '#/' + partes.map(p => encodeURIComponent(p)).join('/');
+        const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+
+        // ---------- Leitura da planilha ----------
+
         function mapearColunas(cabecalho) {
             const h = cabecalho.map(normalizar);
             const achar = (...nomes) => h.findIndex(c => nomes.some(n => c.includes(n)));
@@ -90,21 +152,10 @@
             };
         }
 
-        function escapeHtml(texto) {
-            return (texto || '').toString()
-                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        }
-
-        function linkPara(...partes) {
-            return '#/' + partes.map(encodeURIComponent).join('/');
-        }
-
         async function carregarPlanilha() {
             const resposta = await fetch(SHEET_URL + '&_=' + Date.now());
             if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
-            const csv = await resposta.text();
-            const linhas = Papa.parse(csv, { skipEmptyLines: true }).data;
+            const linhas = Papa.parse(await resposta.text(), { skipEmptyLines: true }).data;
             if (linhas.length === 0) return;
 
             const col = mapearColunas(linhas[0]);
@@ -122,11 +173,13 @@
                 if (!turnos.has(turno)) turnos.set(turno, new Map());
                 const itinerarios = turnos.get(turno);
                 if (!itinerarios.has(itinerario)) itinerarios.set(itinerario, []);
-                itinerarios.get(itinerario).push({
+                const parada = {
                     endereco: celula(linha, col.endereco),
                     referencia: celula(linha, col.referencia),
                     horario: celula(linha, col.horario)
-                });
+                };
+                parada.busca = normalizar([turno, itinerario, parada.endereco, parada.referencia].join(' '));
+                itinerarios.get(itinerario).push(parada);
             });
         }
 
@@ -140,76 +193,250 @@
             return null;
         }
 
-        function mostrarInicio() {
-            document.title = 'Itinerários Magalu CD300';
-            $('header-home').hidden = false;
-            $('header-turno').hidden = true;
-            $('lista-itinerarios').hidden = true;
-            $('lista-turnos').hidden = false;
+        // ---------- Telas ----------
+
+        function cabecalho(sup, titulo, voltarPara) {
+            $('topo-sup').textContent = sup;
+            $('topo-titulo').textContent = titulo;
+            $('voltar').hidden = !voltarPara;
+            if (voltarPara) $('voltar').href = voltarPara;
+            $('frase').hidden = !!voltarPara;
+            $('logo').hidden = !!voltarPara;
+            $('btn-orient').hidden = !voltarPara;
+            $('busca').hidden = !!voltarPara;
+            document.title = voltarPara ? `${titulo} · Itinerários CD300` : 'Itinerários Magalu CD300';
+        }
+
+        function telaInicio() {
+            cabecalho('Magalu CD300', 'Itinerários dos fretados', null);
+            const termo = $('campo-busca').value.trim();
+            if (termo) return telaBusca(termo);
 
             if (turnos.size === 0) {
-                $('instrucao').textContent = 'Nenhum turno disponível no momento.';
-                $('lista-turnos').innerHTML = '';
+                $('conteudo').innerHTML = '<p class="mensagem">Nenhum turno disponível no momento.</p>';
                 return;
             }
-            $('instrucao').textContent = 'Escolha um turno abaixo para visualizar os itinerários';
-            $('lista-turnos').innerHTML = [...turnos.keys()]
-                .map(t => `<a href="${linkPara(t)}" class="containerturnos-item">${escapeHtml(t)}</a>`)
-                .join('');
+            $('conteudo').innerHTML = `
+                <button class="faixa-orient" type="button" data-orientacoes>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
+                    <span>Orientações para o embarque</span>${ICONES.seta}
+                </button>
+                <h2 class="rotulo">Escolha seu turno</h2>
+                <div class="lista duas">${[...turnos].map(([turno, itinerarios]) => `
+                    <a class="item" href="${link(turno)}">
+                        <div class="item-textos">
+                            <div class="item-nome">${esc(turno)}</div>
+                        </div>${ICONES.seta}
+                    </a>`).join('')}
+                </div>`;
         }
 
-        function mostrarTurno(turno) {
-            document.title = `Itinerários Magalu CD300 - ${turno}`;
-            $('header-home').hidden = true;
-            $('header-turno').hidden = false;
-            $('turno-title').textContent = `Itinerários Magalu CD300 - ${turno}`;
-            $('lista-turnos').hidden = true;
-            $('lista-itinerarios').hidden = false;
-
-            const nomes = [...turnos.get(turno).keys()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-            $('instrucao').textContent = 'Escolha um itinerário abaixo para visualizar';
-            $('lista-itinerarios').innerHTML = nomes
-                .map(n => `<a href="${linkPara(turno, n)}" class="containerturnos-item">${escapeHtml(n)}</a>`)
-                .join('');
+        // Destaca os termos buscados no texto, ignorando acentos e maiúsculas
+        function destacar(texto, termos) {
+            texto = texto || '';
+            const origem = [];
+            let normal = '';
+            [...texto].forEach((c, i) => {
+                const n = c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+                for (const ch of n) { normal += ch; origem.push(i); }
+            });
+            const chars = [...texto];
+            const marcado = new Array(chars.length).fill(false);
+            termos.forEach(t => {
+                let i = normal.indexOf(t);
+                while (t && i >= 0) {
+                    for (let k = i; k < i + t.length; k++) marcado[origem[k]] = true;
+                    i = normal.indexOf(t, i + t.length);
+                }
+            });
+            let html = '', aberto = false;
+            chars.forEach((c, i) => {
+                if (marcado[i] && !aberto) { html += '<mark class="marca">'; aberto = true; }
+                if (!marcado[i] && aberto) { html += '</mark>'; aberto = false; }
+                html += esc(c);
+            });
+            return html + (aberto ? '</mark>' : '');
         }
 
-        function mostrarItinerario(turno, itinerario) {
-            $('overlay-title').textContent = `Itinerário: ${itinerario}`;
-            $('close-overlay').href = linkPara(turno);
-            $('itinerary-data').innerHTML = turnos.get(turno).get(itinerario)
-                .map(p => `
-                    <tr>
-                        <td>${escapeHtml(p.endereco)}</td>
-                        <td>${escapeHtml(p.referencia)}</td>
-                        <td>${escapeHtml(p.horario)}</td>
-                    </tr>`)
-                .join('');
-            $('overlay').style.display = 'block';
+        function telaBusca(termo) {
+            // Todas as palavras digitadas precisam aparecer (em qualquer ordem)
+            const termos = normalizar(termo).split(/\s+/).filter(Boolean);
+            const achados = [];
+            for (const [turno, itinerarios] of turnos) {
+                for (const [itinerario, paradas] of itinerarios) {
+                    paradas.forEach((p, i) => {
+                        if (termos.every(t => p.busca.includes(t))) achados.push({ turno, itinerario, p, i });
+                    });
+                }
+            }
+            if (achados.length === 0) {
+                $('conteudo').innerHTML = `<p class="mensagem">Nenhuma parada encontrada para "${esc(termo)}".</p>`;
+                return;
+            }
+            $('conteudo').innerHTML = `
+                <h2 class="rotulo">${plural(achados.length, 'parada encontrada', 'paradas encontradas')}</h2>
+                <div class="lista">${achados.map(({ turno, itinerario, p, i }) => `
+                    <a class="item" href="${link(turno, itinerario, i + 1)}">
+                        <div class="item-textos">
+                            <div class="item-nome">${destacar(p.referencia || p.endereco, termos)}</div>
+                            <div class="item-info">${destacar(turno, termos)} · ${destacar(itinerario, termos)} · <b>${esc(p.horario)}</b></div>
+                            ${p.referencia ? `<div class="item-info">${destacar(p.endereco, termos)}</div>` : ''}
+                        </div>${ICONES.seta}
+                    </a>`).join('')}
+                </div>`;
         }
 
-        // Rotas pela URL: #/  |  #/<turno>  |  #/<turno>/<itinerário>
+        function telaTurno(turno) {
+            cabecalho('Itinerários CD300', turno, '#/');
+            const itinerarios = [...turnos.get(turno)]
+                .sort((a, b) => a[0].localeCompare(b[0], 'pt-BR', { numeric: true }));
+            $('conteudo').innerHTML = `
+                <h2 class="rotulo">Escolha seu itinerário</h2>
+                <div class="lista duas">${itinerarios.map(([nome]) => `
+                    <a class="item" href="${link(turno, nome)}">
+                        <div class="item-textos">
+                            <div class="item-nome">${esc(nome)}</div>
+                        </div>${ICONES.seta}
+                    </a>`).join('')}
+                </div>`;
+        }
+
+        function telaItinerario(turno, itinerario, paradaDestaque) {
+            const paradas = turnos.get(turno).get(itinerario);
+            paradasAbertas = paradas;
+            cabecalho(turno, itinerario, link(turno));
+            $('conteudo').innerHTML = `
+                <p class="dica">Toque em uma parada para abrir no mapa ou no Uber.</p>
+                <ol class="paradas">${paradas.map((p, i) => `
+                    <li>
+                        <button class="parada" type="button" data-parada="${i}" id="parada-${i + 1}">
+                            <span class="hora">${esc(p.horario)}</span>
+                            <span class="trilho"></span>
+                            <span class="local">
+                                <span class="ref">${esc(p.referencia || p.endereco)}</span>
+                                ${p.referencia ? `<span class="end">${esc(p.endereco)}</span>` : ''}
+                            </span>
+                            ${ICONES.pino}
+                        </button>
+                    </li>`).join('')}
+                </ol>`;
+
+            // Veio da busca: rola até a parada encontrada e destaca
+            const alvo = paradaDestaque && $('parada-' + paradaDestaque);
+            if (alvo) {
+                alvo.classList.add('destaque');
+                const altoTopo = document.querySelector('.topo').offsetHeight;
+                window.scrollTo(0, alvo.getBoundingClientRect().top + window.scrollY - altoTopo - 16);
+                setTimeout(() => alvo.classList.remove('destaque'), 2500);
+            }
+        }
+
+        // ---------- Abrir endereço em outro aplicativo ----------
+
+        function abrirOpcoes(parada) {
+            const endereco = parada.endereco || parada.referencia;
+            const completo = `${endereco}, ${REGIAO}`;
+            const q = encodeURIComponent(completo);
+            const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+            const opcoes = [
+                { nome: 'Google Maps', cor: '#1a73e8', icone: ICONES.mapa,
+                  url: `https://www.google.com/maps/search/?api=1&query=${q}` },
+                ios && { nome: 'Apple Mapas', cor: '#5b6675', icone: ICONES.mapa,
+                  url: `https://maps.apple.com/?q=${q}` },
+                { nome: 'Waze', cor: '#05a5d6', icone: ICONES.rota,
+                  url: `https://waze.com/ul?q=${q}&navigate=yes` },
+                { nome: 'Uber', cor: '#000000', icone: ICONES.carro,
+                  url: `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${q}&dropoff[nickname]=${encodeURIComponent(parada.referencia || endereco)}` },
+                { nome: 'Copiar endereço', cor: '#8a95a3', icone: ICONES.copiar, copiar: completo }
+            ].filter(Boolean);
+
+            $('folha-titulo').textContent = parada.referencia || endereco;
+            $('folha-end').textContent = `${parada.horario ? parada.horario + ' · ' : ''}${endereco}`;
+            $('opcoes').innerHTML = opcoes.map((o, i) => o.url
+                ? `<a class="opcao" href="${o.url}" target="_blank" rel="noopener">
+                       <span class="opcao-icone" style="background:${o.cor}">${o.icone}</span>${esc(o.nome)}
+                   </a>`
+                : `<button class="opcao" type="button" data-copiar="${esc(o.copiar)}">
+                       <span class="opcao-icone" style="background:${o.cor}">${o.icone}</span>${esc(o.nome)}
+                   </button>`).join('');
+            $('folha').showModal();
+        }
+
+        function mostrarAviso(texto) {
+            const aviso = $('aviso');
+            aviso.textContent = texto;
+            aviso.hidden = false;
+            clearTimeout(mostrarAviso.t);
+            mostrarAviso.t = setTimeout(() => { aviso.hidden = true; }, 2000);
+        }
+
+        async function copiar(texto) {
+            try {
+                await navigator.clipboard.writeText(texto);
+            } catch {
+                const campo = document.createElement('textarea');
+                campo.value = texto;
+                document.body.appendChild(campo);
+                campo.select();
+                document.execCommand('copy');
+                campo.remove();
+            }
+            mostrarAviso('Endereço copiado');
+        }
+
+        $('conteudo').addEventListener('click', e => {
+            const botao = e.target.closest('[data-parada]');
+            if (botao) abrirOpcoes(paradasAbertas[+botao.dataset.parada]);
+        });
+
+        $('opcoes').addEventListener('click', e => {
+            const botao = e.target.closest('[data-copiar]');
+            if (botao) copiar(botao.dataset.copiar);
+            if (e.target.closest('.opcao')) $('folha').close();
+        });
+
+        $('fechar-folha').addEventListener('click', () => $('folha').close());
+
+        // Orientações: cartão da página inicial e botão do cabeçalho
+        document.addEventListener('click', e => {
+            if (e.target.closest('[data-orientacoes]')) $('orientacoes').showModal();
+            if (e.target.closest('[data-fechar]')) e.target.closest('dialog').close();
+        });
+
+        // Tocar fora de uma janela também fecha
+        document.querySelectorAll('dialog').forEach(d =>
+            d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+        // ---------- Navegação ----------
+        // #/  |  #/<turno>  |  #/<turno>/<itinerário>  |  #/<turno>/<itinerário>/<nº da parada>
+        let ultimaTela = '';
         function rotear() {
+            document.querySelectorAll('dialog[open]').forEach(d => d.close());
             const partes = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
-            $('overlay').style.display = 'none';
-
             const turno = partes[0] ? acharChave(turnos, partes[0]) : null;
-            if (!turno) {
-                mostrarInicio();
-                return;
-            }
-            mostrarTurno(turno);
+            const itinerario = turno && partes[1] ? acharChave(turnos.get(turno), partes[1]) : null;
 
-            const itinerario = partes[1] ? acharChave(turnos.get(turno), partes[1]) : null;
-            if (itinerario) mostrarItinerario(turno, itinerario);
+            const tela = [turno, itinerario].join('/');
+            const mudouDeTela = tela !== ultimaTela;
+            ultimaTela = tela;
+
+            if (!turno) telaInicio();
+            else if (!itinerario) telaTurno(turno);
+            else telaItinerario(turno, itinerario, partes[2]);
+
+            if (mudouDeTela && !partes[2]) window.scrollTo(0, 0);
         }
 
         window.addEventListener('hashchange', rotear);
+        $('campo-busca').addEventListener('input', () => { window.scrollTo(0, 0); telaInicio(); });
 
         carregarPlanilha()
             .then(rotear)
             .catch(erro => {
                 console.error('Erro ao carregar a planilha:', erro);
-                $('instrucao').textContent = 'Não foi possível carregar os itinerários. Tente novamente em instantes.';
+                $('conteudo').innerHTML = '<p class="mensagem">Não foi possível carregar os itinerários. Tente novamente em instantes.</p>';
             });
     </script>
 
