@@ -22,6 +22,9 @@
                 <h1 class="topo-titulo" id="topo-titulo">Itinerários dos fretados</h1>
             </div>
             <img class="logo" id="logo" src="images/magalu-logo-branco.png" alt="Magalu" width="294" height="67">
+            <a class="btn-inicio" id="btn-inicio" href="#/" aria-label="Voltar ao início" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+            </a>
             <button class="btn-orient" id="btn-orient" type="button" data-orientacoes hidden>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
                 <span>Orientações</span>
@@ -49,22 +52,31 @@
         </div>
     </dialog>
 
-    <!-- Orientações gerais para o embarque (fixas) -->
+    <!-- Orientações gerais sobre o uso do fretado (fixas) -->
     <dialog class="janela" id="orientacoes" aria-labelledby="orient-titulo">
         <div class="janela-topo">
-            <h2 id="orient-titulo">Orientações para o embarque</h2>
+            <h2 id="orient-titulo">Orientações gerais</h2>
             <button class="janela-fechar" type="button" data-fechar aria-label="Fechar">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
         </div>
         <ul class="orient-lista">
             <li>
+                <span class="orient-icone ilu-roxo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/></svg>
+                </span>
+                <div>
+                    <strong>Use sempre a mesma linha</strong>
+                    <p>Pegue a linha do seu bairro na ida e na volta.</p>
+                </div>
+            </li>
+            <li>
                 <span class="orient-icone ilu-azul" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>
                 </span>
                 <div>
                     <strong>Chegue 10 minutos antes</strong>
-                    <p>Esteja no ponto de embarque com 10 minutos de antecedência.</p>
+                    <p>Esteja no ponto 10 minutos antes do horário do ônibus.</p>
                 </div>
             </li>
             <li>
@@ -78,14 +90,42 @@
             </li>
             <li>
                 <span class="orient-icone ilu-verde" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.4 1.6-2 3-2s2.5.6 3 2"/><path d="M15 10h3M15 13h3"/></svg>
+                </span>
+                <div>
+                    <strong>Passe o crachá no leitor</strong>
+                    <p>Encoste o crachá no leitor da porta do ônibus <b>sempre que entrar</b> e <b>sempre que descer</b>.</p>
+                </div>
+            </li>
+            <li>
+                <span class="orient-icone ilu-rosa" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg>
+                </span>
+                <div>
+                    <strong>A volta faz o mesmo caminho</strong>
+                    <p>Na volta, o ônibus passa pelos mesmos pontos da ida, só que na ordem contrária. Salvo exceções de direção de vias.</p>
+                </div>
+            </li>
+            <li>
+                <span class="orient-icone ilu-vermelho" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16.5h.01"/></svg>
                 </span>
                 <div>
                     <strong>Ônibus atrasou?</strong>
-                    <p>Não saia do ponto. Permaneça no local e ligue para o Plantão 24h: <a href="tel:+5511996507141">(11)&nbsp;99650-7141</a></p>
+                    <p>Não saia do ponto e avise sua liderança direta.</p>
                 </div>
             </li>
         </ul>
+        <a class="orient-forms" href="https://docs.google.com/forms/d/e/1FAIpQLSd1T3RoKI3RdfweqWVVOFV8kvQS8CQUUPf_aUnD8Fci3rq5lw/viewform" target="_blank" rel="noopener">
+            <span class="orient-icone ilu-forms" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+            </span>
+            <span class="orient-forms-textos">
+                <strong>Dúvidas, críticas ou sugestões?</strong>
+                <span>Responda o formulário</span>
+            </span>
+            <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
     </dialog>
 
     <div class="aviso" id="aviso" role="status" hidden></div>
@@ -195,7 +235,7 @@
 
         // ---------- Telas ----------
 
-        function cabecalho(sup, titulo, voltarPara) {
+        function cabecalho(sup, titulo, voltarPara, mostrarInicio = false) {
             $('topo-sup').textContent = sup;
             $('topo-titulo').textContent = titulo;
             $('voltar').hidden = !voltarPara;
@@ -203,6 +243,7 @@
             $('frase').hidden = !!voltarPara;
             $('logo').hidden = !!voltarPara;
             $('btn-orient').hidden = !voltarPara;
+            $('btn-inicio').hidden = !mostrarInicio;
             $('busca').hidden = !!voltarPara;
             document.title = voltarPara ? `${titulo} · Itinerários CD300` : 'Itinerários Magalu CD300';
         }
@@ -219,7 +260,7 @@
             $('conteudo').innerHTML = `
                 <button class="faixa-orient" type="button" data-orientacoes>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
-                    <span>Orientações para o embarque</span>${ICONES.seta}
+                    <span>Orientações gerais</span>${ICONES.seta}
                 </button>
                 <h2 class="rotulo">Escolha seu turno</h2>
                 <div class="lista duas">${[...turnos].map(([turno, itinerarios]) => `
@@ -304,7 +345,7 @@
         function telaItinerario(turno, itinerario, paradaDestaque) {
             const paradas = turnos.get(turno).get(itinerario);
             paradasAbertas = paradas;
-            cabecalho(turno, itinerario, link(turno));
+            cabecalho(turno, itinerario, link(turno), true);
             $('conteudo').innerHTML = `
                 <p class="dica">Toque em uma parada para abrir no mapa ou no Uber.</p>
                 <ol class="paradas">${paradas.map((p, i) => `

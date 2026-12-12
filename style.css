@@ -316,7 +316,7 @@ li:last-child .local { border-bottom: 0; }
   z-index: 20;
 }
 
-/* ---------- Orientações para o embarque ---------- */
+/* ---------- Orientações gerais ---------- */
 .faixa-orient {
   display: flex;
   align-items: center;
@@ -351,6 +351,21 @@ li:last-child .local { border-bottom: 0; }
   font-size: 14px;
   font-weight: 600;
 }
+.btn-inicio {
+  flex: none;
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 999px;
+  color: #fff;
+}
+.btn-inicio svg { width: 17px; height: 17px; }
+.btn-inicio:hover, .btn-inicio:focus-visible { background: rgba(255, 255, 255, .18); outline: none; }
+.btn-inicio:not([hidden]) + .btn-orient { margin-left: 0; }
+
 .btn-orient:hover, .btn-orient:focus-visible { background: rgba(255, 255, 255, .18); outline: none; }
 .btn-orient svg { width: 16px; height: 16px; }
 @media (max-width: 360px) {
@@ -368,6 +383,8 @@ li:last-child .local { border-bottom: 0; }
   background: var(--card);
   color: var(--texto);
   box-shadow: 0 12px 40px rgba(15, 23, 35, .25);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
 }
 .janela::backdrop { background: rgba(15, 23, 35, .45); }
 
@@ -393,10 +410,11 @@ li:last-child .local { border-bottom: 0; }
 .janela-fechar svg { width: 20px; height: 20px; }
 
 .orient-lista { list-style: none; padding: 0 20px 6px; }
-.orient-lista li { display: flex; gap: 12px; padding: 12px 0; }
+.orient-lista li { display: flex; gap: 12px; padding: 10px 0; }
 .orient-lista li + li { border-top: 1px solid #eef1f5; }
 .orient-lista strong { display: block; font-size: 15px; }
 .orient-lista p { font-size: 14px; color: var(--texto-2); margin-top: 1px; }
+.orient-lista p b { color: var(--texto); font-weight: 600; }
 .orient-lista a {
   color: #0062c4;
   font-weight: 600;
@@ -417,3 +435,24 @@ li:last-child .local { border-bottom: 0; }
 .ilu-azul    { background: #e6f2ff; color: #0072db; }
 .ilu-laranja { background: #fff1dc; color: #c46a00; }
 .ilu-verde   { background: #e2f6e9; color: #1a8a4a; }
+.ilu-roxo    { background: #efe8ff; color: #6b3fd4; }
+.ilu-rosa    { background: #ffe6f4; color: #c2187a; }
+.ilu-vermelho { background: #ffe8e6; color: #c62a1c; }
+.ilu-forms   { background: var(--azul); color: #fff; }
+
+.orient-forms {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 12px 12px;
+  padding: 10px 10px 10px 8px;
+  border-radius: 12px;
+  background: var(--azul-claro);
+  color: #0062c4;
+}
+.orient-forms:hover { background: #d9ebff; }
+.orient-forms:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+.orient-forms-textos { flex: 1; min-width: 0; }
+.orient-forms-textos strong { display: block; font-size: 15px; color: var(--texto); }
+.orient-forms-textos span { font-size: 14px; font-weight: 600; }
+.orient-forms .seta { flex: none; width: 18px; height: 18px; color: inherit; }

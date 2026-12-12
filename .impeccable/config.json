@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T20:28:26.801Z",
+        "reason": "user confirmed: quer manter o azul Magalu #0086ff original no cabeçalho com texto branco"
+      }
+    ]
+  }
+}
